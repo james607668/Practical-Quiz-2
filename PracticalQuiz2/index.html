@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>3D Solar System - Visible Orbits</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene background="color: #020205">
+      <a-assets>
+        <img id="stars" src="texture/2k_stars_milky_way.jpg">
+        <img id="sunTex" src="texture/2k_sun.jpg">
+        <img id="mercuryTex" src="texture/2k_mercury.jpg">
+        <img id="venusTex" src="texture/2k_venus_atmosphere.jpg">
+        <img id="earthTex" src="texture/2k_earth_daymap.jpg">
+        <img id="marsTex" src="texture/2k_mars.jpg">
+        <img id="jupiterTex" src="texture/2k_jupiter.jpg">
+        <img id="saturnTex" src="texture/2k_saturn.jpg">
+        <img id="uranusTex" src="texture/2k_uranus.jpg">
+        <img id="neptuneTex" src="texture/2k_neptune.jpg">
+      </a-assets>
+
+      <a-sky src="#stars" radius="5000"></a-sky>
+
+      <a-light type="point" intensity="2" distance="1000" decay="1"></a-light>
+      <a-light type="ambient" color="#444"></a-light>
+
+      <a-sphere position="0 0 0" radius="7" src="#sunTex" 
+                material="emissive: #ff8800; emissiveIntensity: 0.8"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+      </a-sphere>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+        <a-sphere position="15 0 0" radius="1.2" src="#mercuryTex"></a-sphere>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="14.85" radius-outer="15.15" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+        <a-sphere position="21 0 0" radius="1.9" src="#venusTex"></a-sphere>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="20.85" radius-outer="21.15" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 15000; easing: linear">
+        <a-sphere position="28 0 0" radius="2.1" src="#earthTex">
+          <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+            <a-sphere position="4 0 0" radius="0.8" color="#ccc" material="roughness: 1; metalness: 0"></a-sphere>
+          </a-entity>
+        </a-sphere>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="27.85" radius-outer="28.15" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 22000; easing: linear">
+        <a-sphere position="35 0 0" radius="1.6" src="#marsTex"></a-sphere>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="34.85" radius-outer="35.15" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 45000; easing: linear">
+        <a-sphere position="47.5 0 0" radius="4.5" src="#jupiterTex"></a-sphere>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="47.35" radius-outer="47.65" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 70000; easing: linear">
+        <a-entity position="60 0 0">
+           <a-sphere radius="4" src="#saturnTex"></a-sphere>
+           <a-ring rotation="-90 0 0" radius-inner="5" radius-outer="9" 
+                   material="side: double; transparent: true; opacity: 0.6; color: #b4a078"></a-ring>
+        </a-entity>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="59.85" radius-outer="60.15" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 100000; easing: linear">
+        <a-sphere position="70 0 0" radius="2.7" src="#uranusTex"></a-sphere>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="69.85" radius-outer="70.15" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 150000; easing: linear">
+        <a-sphere position="80 0 0" radius="2.6" src="#neptuneTex"></a-sphere>
+        <a-ring color="#ffffff" opacity="0.5" rotation="-90 0 0" radius-inner="79.85" radius-outer="80.15" material="side: double"></a-ring>
+      </a-entity>
+
+      <a-entity position="0 60 120" rotation="-35 0 0">
+        <a-camera look-controls wasd-controls></a-camera>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
